@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Запуск сервера MCP «text-tools» интерпретатором из окружения учебного агента.
+# Лежит в bin/ агента рядом с ai4science-mcp и запускает src/text_tools_mcp.py.
+SELF="${BASH_SOURCE[0]}"
+while [ -L "$SELF" ]; do
+    TARGET="$(readlink "$SELF")"
+    [[ "$TARGET" = /* ]] || TARGET="$(dirname "$SELF")/$TARGET"
+    SELF="$TARGET"
+done
+REPO="$(cd "$(dirname "$SELF")/.." && pwd)"
+PY="$REPO/.venv/bin/python"
+[ -x "$PY" ] || PY="$(command -v python3 || command -v python)"
+exec "$PY" "$REPO/src/text_tools_mcp.py" "$@"
